@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVIDIA | Placas de Vídeo</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonte moderna e limpa -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Roboto&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Cabeçalho -->
+  <header>
+    <div class="container header-container">
+      <div class="logo">NVIDIA</div>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Seção Hero -->
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>Desempenho de Outro Nível</h1>
+      <p>Descubra a potência das placas de vídeo NVIDIA GeForce RTX para games, criação e muito mais.</p>
+      <a href="#produtos" class="btn">Conheça os Produtos</a>
+    </div>
+  </section>
+
+  <!-- Seção Sobre -->
+  <section class="sobre" id="sobre">
+    <div class="container">
+      <h2>Sobre a NVIDIA</h2>
+      <p>
+        A NVIDIA é líder mundial em computação gráfica e inteligência artificial. Suas placas de vídeo proporcionam
+        desempenho extremo, ray tracing em tempo real e tecnologias de ponta para gamers, criadores de conteúdo e
+        profissionais.
+      </p>
+    </div>
+  </section>
+
+  <!-- Seção Produtos -->
+  <section class="produtos" id="produtos">
+    <div class="container">
+      <h2>Nossas Placas de Vídeo</h2>
+      <div class="grid-produtos">
+        <div class="produto-card"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Depoimentos -->
+  <section class="depoimentos" id="depoimentos">
+    <div class="container">
+      <h2>O que dizem nossos clientes</h2>
+      <div class="grid-depoimentos">
+        <div class="depoimento">
+          <p>"Minha RTX 4090 roda tudo no ultra com folga. É outro nível de imersão!"</p>
+          <span>– Lucas M.</span>
+        </div>
+        <div class="depoimento">
+          <p>"Renderizar vídeos nunca foi tão rápido. A NVIDIA mudou minha rotina."</p>
+          <span>– Ana C.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action Final -->
+  <section class="cta-final" id="contato">
+    <div class="container">
+      <h2>Pronto para evoluir seu setup?</h2>
+      <a href="#produtos" class="btn">Explore as Placas NVIDIA</a>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container footer-container">
+      <p>&copy; 2025 NVIDIA. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    async function buscarDados() {
+      let conteudo = document.querySelector(".produto-card")
+   
+      try {
+        const resultado = await fetch("https://dummyjson.com/c/d71a-cf2c-48f2-82b4", {
+          method: "GET",
+        });
+
+        const dados = await resultado.json()
+        
+          for (let index = 0; index < dados.length; index++) {
+            const e = dados[index];
+
+            let nome = document.createElement("h3")
+            let img = document.createElement("img")
+            let desc = document.createElement("p")
+            nome.innerText = e.nome
+            img.src = e.img
+            desc.innerText = e.desc
+
+            conteudo.appendChild(img)
+            conteudo.appendChild(nome)
+            conteudo.appendChild(desc)
+        }
+
+      } catch (err) {
+        console.error(err.message)
+      }
+
+    }
+
+    buscarDados()
+  </script>
+</body>
+
+</html>
